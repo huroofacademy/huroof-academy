@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="شعار أكاديمية حروف الدولية">
+  <defs>
+    <radialGradient id="disc" cx="42%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#12697A"/>
+      <stop offset="60%" stop-color="#0B4A55"/>
+      <stop offset="100%" stop-color="#052E36"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6E3A8"/>
+      <stop offset="48%" stop-color="#C8A34E"/>
+      <stop offset="100%" stop-color="#9C7823"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF6"/>
+      <stop offset="100%" stop-color="#F0DFB4"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="256" cy="256" r="248" fill="url(#gold)"/>
+  <circle cx="256" cy="256" r="236" fill="url(#disc)"/>
+  <circle cx="256" cy="256" r="222" fill="none" stroke="url(#gold)" stroke-width="4" opacity=".85"/>
+
+  <!-- globe -->
+  <g fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round">
+    <circle cx="256" cy="222" r="112"/>
+    <ellipse cx="256" cy="222" rx="58" ry="112" opacity=".95"/>
+    <ellipse cx="256" cy="222" rx="96" ry="112" opacity=".55"/>
+    <path d="M148 190h216M144 222h224M148 254h216" opacity=".9"/>
+  </g>
+
+  <!-- open book -->
+  <g>
+    <path d="M256 322c-30-20-62-28-96-26l-14 2v84c34-4 66 2 96 20l14 9z" fill="url(#cream)"/>
+    <path d="M256 322c30-20 62-28 96-26l14 2v84c-34-4-66 2-96 20l-14 9z" fill="url(#cream)"/>
+    <path d="M256 322v89" stroke="#B98F33" stroke-width="6" stroke-linecap="round"/>
+    <path d="M170 322c22-1 44 4 62 13M170 344c22-1 44 4 62 13M170 366c22-1 44 4 62 13" stroke="#0B4A55" stroke-width="4" opacity=".35" fill="none" stroke-linecap="round"/>
+    <path d="M342 322c-22-1-44 4-62 13M342 344c-22-1-44 4-62 13M342 366c-22-1-44 4-62 13" stroke="#0B4A55" stroke-width="4" opacity=".35" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- star above -->
+  <g transform="translate(256 96)" fill="url(#gold)">
+    <path d="M0 -26l7 16 17 2-13 12 4 17L0 12l-15 9 4-17-13-12 17-2z"/>
+  </g>
+  <circle cx="256" cy="140" r="5" fill="#F0D492"/>
+</svg>
