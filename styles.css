@@ -132,6 +132,8 @@ h1,h2,h3,.serif{font-family:'Amiri','Cairo',serif}
 .video-placeholder .slot-note{margin-top:12px;font-size:.78rem;color:#F0D492;border:1px dashed rgba(240,212,146,.6);border-radius:10px;padding:6px 12px}
 .video-foot{padding:14px 20px;background:var(--bg);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .video-foot span{font-size:.9rem;color:var(--mut);font-weight:700}
+/* keep the video card CTA clear of the floating WhatsApp pill */
+@media (min-width:761px){.video-foot{padding-inline-end:196px}}
 
 .btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#25D366,#16A34A);color:#fff;font-family:inherit;font-weight:800;font-size:.92rem;padding:10px 20px;border-radius:13px;border:0;cursor:pointer;box-shadow:0 8px 20px rgba(37,211,102,.28);transition:.2s}
 .btn-wa:hover{transform:translateY(-2px);filter:brightness(1.04)}
@@ -254,6 +256,8 @@ h1,h2,h3,.serif{font-family:'Amiri','Cairo',serif}
 /* floating wa + toast */
 .wa-float{position:fixed;bottom:18px;left:18px;z-index:60;display:inline-flex;align-items:center;gap:9px;background:var(--wa);color:#fff;font-weight:900;font-size:.92rem;padding:12px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(37,211,102,.4);border:2px solid #fff}
 .wa-float:hover{transform:translateY(-2px)}
+.wa-float{transition:opacity .18s ease,transform .18s ease}
+.wa-float.is-dodging{opacity:0;transform:translateY(10px);pointer-events:none}
 .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(14px);background:var(--primary-dark);color:#fff;border:1px solid var(--gold);padding:10px 18px;border-radius:12px;font-size:.86rem;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:70}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -293,6 +297,7 @@ h1,h2,h3,.serif{font-family:'Amiri','Cairo',serif}
   .video-placeholder p{font-size:.82rem}
   .play-orb{width:64px;height:64px;font-size:1.5rem}
   .video-placeholder .slot-note{font-size:.7rem}
+  .video-foot{justify-content:flex-start}
   .wa-float{left:12px;bottom:12px;padding:10px 16px;font-size:.85rem}
   .site-foot{padding:0 12px}
 }

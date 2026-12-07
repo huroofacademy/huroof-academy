@@ -332,3 +332,25 @@ if (allBtn) allBtn.addEventListener("click", () => {
 
 buildCards();
 render();
+
+/* keep the floating WhatsApp pill from covering in-page buttons */
+(function () {
+  const pill = document.querySelector('.wa-float');
+  if (!pill) return;
+  const items = Array.from(document.querySelectorAll('a,button,summary,input,select'))
+    .filter(el => el !== pill && !pill.contains(el));
+  const overlaps = () => {
+    const p = pill.getBoundingClientRect();
+    return items.some(el => {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return false;
+      return !(r.right <= p.left || r.left >= p.right || r.bottom <= p.top || r.top >= p.bottom);
+    });
+  };
+  const check = () => pill.classList.toggle('is-dodging', overlaps());
+  let t = null;
+  const later = () => { clearTimeout(t); t = setTimeout(check, 140); };
+  window.addEventListener('scroll', later, { passive: true });
+  window.addEventListener('resize', later);
+  setTimeout(check, 350);
+})();
