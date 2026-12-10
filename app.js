@@ -6,83 +6,116 @@ const READ_WAIT_SECONDS = 2;                     // ثواني قبل ما يت�
 
 const STORAGE_KEY = "huroof:diploma_read_v1";
 
+/* ===== اللغة ===== */
+const I = window.HUROOF_I18N;
+const isEn = () => I && I.lang === "en";
+const L = (ar, en) => (isEn() ? en : ar);
+
 const COURSES = [
   {
-    key: "quran", num: 1, title: "دورة القرآن الكريم",
-    sub: "تلاوة صحيحة وضبط للحروف",
+    key: "quran", num: 1,
+    title: "دورة القرآن الكريم", titleEn: "The Holy Quran",
+    sub: "تلاوة صحيحة وضبط للحروف", subEn: "Correct recitation and precise letters",
     intro: "أساس الدبلومة كلها: تلاوة القرآن الكريم تلاوة صحيحة، وضبط مخارج الحروف وصفاتها، وخطة واضحة للحفظ والمراجعة.",
+    introEn: "The foundation of the whole diploma: correct recitation of the Quran, mastery of letter articulation points and their qualities, and a clear plan for memorisation and revision.",
     groups: [
-      { h: "اللي بتتعلمه", items: ["التلاوة الصحيحة وضبط المخارج والصفات", "أحكام التلاوة الأساسية وتطبيقها عمليًا", "خطة حفظ ومراجعة منتظمة للطالب"] }
+      { h: "اللي بتتعلمه", hEn: "What you learn", items: ["التلاوة الصحيحة وضبط المخارج والصفات", "أحكام التلاوة الأساسية وتطبيقها عمليًا", "خطة حفظ ومراجعة منتظمة للطالب"],
+        itemsEn: ["Correct recitation and mastery of articulation points and qualities", "The core rules of recitation and applying them in practice", "A steady memorisation and revision plan for the student"] }
     ]
   },
   {
-    key: "noor", num: 2, title: "دورة نور البيان كاملة",
-    sub: "تأسيس القراءة والكتابة من الصفر",
+    key: "noor", num: 2,
+    title: "دورة نور البيان كاملة", titleEn: "Complete Noor al-Bayan",
+    sub: "تأسيس القراءة والكتابة من الصفر", subEn: "Building reading and writing from zero",
     intro: "شرح كامل لمنهج نور البيان خطوة بخطوة، لأنه أول منهج بيبدأ بيه معظم المعلمين مع الطلاب اللي لسه بيقرأوا.",
+    introEn: "A full step-by-step walkthrough of the Noor al-Bayan method — the first method most teachers use with students who are still learning to read.",
     groups: [
-      { h: "اللي بتتعلمه", items: ["شرح منهج نور البيان بالترتيب من أول حرف", "تدريب على التهجئة والمقاطع والكلمات", "تأسيس الطالب غير الناطق بالعربية على القراءة"] }
+      { h: "اللي بتتعلمه", hEn: "What you learn", items: ["شرح منهج نور البيان بالترتيب من أول حرف", "تدريب على التهجئة والمقاطع والكلمات", "تأسيس الطالب غير الناطق بالعربية على القراءة"],
+        itemsEn: ["The Noor al-Bayan method in order, from the very first letter", "Practice on spelling, syllables and words", "Grounding a non-Arabic student in reading"] }
     ]
   },
   {
-    key: "fawasel", num: 3, title: "دورة الفواصل بالإنجليزي",
-    sub: "شرح الفواصل وعلامات الوقف بالإنجليزية",
+    key: "fawasel", num: 3,
+    title: "دورة الفواصل بالإنجليزي", titleEn: "Fawasil in English",
+    sub: "شرح الفواصل وعلامات الوقف بالإنجليزية", subEn: "Verse markers and stop signs explained in English",
     intro: "دورة الفواصل بشرح إنجليزي، لأن الطالب الأجنبي محتاج يفهم علامات الوقف ومصطلحاتها بلغته.",
+    introEn: "The Fawasil course taught in English, because a non-Arab student needs to understand the stop signs and their terms in their own language.",
     groups: [
-      { h: "اللي بتتعلمه", items: ["الفواصل وعلامات الوقف ومعانيها", "إزاي تشرح الوقف والابتداء بالإنجليزية", "تدريب عملي على التطبيق داخل الحصة"] }
+      { h: "اللي بتتعلمه", hEn: "What you learn", items: ["الفواصل وعلامات الوقف ومعانيها", "إزاي تشرح الوقف والابتداء بالإنجليزية", "تدريب عملي على التطبيق داخل الحصة"],
+        itemsEn: ["Fawasil, stop signs and what they mean", "How to explain stopping and starting in English", "Hands-on practice inside the lesson"] }
     ]
   },
   {
-    key: "tajweed", num: 4, title: "دورة التجويد بالإنجليزي كاملة",
-    sub: "أحكام التجويد كاملة بشرح إنجليزي",
+    key: "tajweed", num: 4,
+    title: "دورة التجويد بالإنجليزي كاملة", titleEn: "Complete Tajweed in English",
+    sub: "أحكام التجويد كاملة بشرح إنجليزي", subEn: "All the rules of Tajweed, explained in English",
     intro: "التجويد كامل باللغة الإنجليزية: من مخارج الحروف لحد أحكام النون والميم والمدود، بطريقة تنفع مع الطالب الأجنبي.",
+    introEn: "Full Tajweed in English: from articulation points to the rules of noon, meem and elongation, in a way that works with non-Arab students.",
     groups: [
-      { h: "اللي بتتعلمه", items: ["مخارج الحروف وصفاتها", "أحكام النون والميم والمدود", "تطبيق عملي على التلاوة وتصحيح الأخطاء"] }
+      { h: "اللي بتتعلمه", hEn: "What you learn", items: ["مخارج الحروف وصفاتها", "أحكام النون والميم والمدود", "تطبيق عملي على التلاوة وتصحيح الأخطاء"],
+        itemsEn: ["Articulation points and letter qualities", "The rules of noon, meem and elongation", "Practical application on recitation and correcting mistakes"] }
     ]
   },
   {
-    key: "games", num: 5, title: "دورة تصميم الألعاب التعليمية التفاعلية",
-    sub: "حصص ممتعة وألعاب بتخلّي الطالب يستنى الحصة",
+    key: "games", num: 5,
+    title: "دورة تصميم الألعاب التعليمية التفاعلية", titleEn: "Interactive educational games",
+    sub: "حصص ممتعة وألعاب بتخلّي الطالب يستنى الحصة", subEn: "Lessons students enjoy and look forward to",
     intro: "تحويل الحصة لحاجة الطالب بيستمتع بيها: تصميم ألعاب تعليمية تفاعلية تخدم هدف الدرس.",
+    introEn: "Turn the lesson into something the student enjoys: designing interactive educational games that serve the aim of the lesson.",
     groups: [
-      { h: "اللي بتتعلمه", items: ["أدوات تصميم الألعاب التعليمية", "بناء ألعاب لمفردات القرآن واللغة العربية", "ربط اللعبة بهدف الحصة مش للتسلية بس"] }
+      { h: "اللي بتتعلمه", hEn: "What you learn", items: ["أدوات تصميم الألعاب التعليمية", "بناء ألعاب لمفردات القرآن واللغة العربية", "ربط اللعبة بهدف الحصة مش للتسلية بس"],
+        itemsEn: ["Tools for designing educational games", "Building games for Quran and Arabic vocabulary", "Tying the game to the lesson aim, not just for fun"] }
     ]
   },
   {
-    key: "arabic", num: 6, title: "دورة اللغة العربية للناطقين بغيرها",
-    sub: "تعليم العربية لغير الناطقين بها",
+    key: "arabic", num: 6,
+    title: "دورة اللغة العربية للناطقين بغيرها", titleEn: "Arabic for non-native speakers",
+    sub: "تعليم العربية لغير الناطقين بها", subEn: "Teaching Arabic to non-Arabic speakers",
     intro: "طريقة تعليم العربية للناطقين بغيرها، من أول مهارة الاستماع لحد ما الطالب يقرأ ويكتب.",
+    introEn: "How to teach Arabic to non-native speakers, from the first listening skill to the point where the student reads and writes.",
     groups: [
-      { h: "اللي بتتعلمه", items: ["المهارات الأربعة: استماع وتحدث وقراءة وكتابة", "خطط دروس مبسطة حسب مستوى الطالب", "التعامل مع المستويات المختلفة في نفس المجموعة"] }
+      { h: "اللي بتتعلمه", hEn: "What you learn", items: ["المهارات الأربعة: استماع وتحدث وقراءة وكتابة", "خطط دروس مبسطة حسب مستوى الطالب", "التعامل مع المستويات المختلفة في نفس المجموعة"],
+        itemsEn: ["The four skills: listening, speaking, reading and writing", "Simple lesson plans matched to the student's level", "Handling different levels in the same group"] }
     ]
   },
   {
-    key: "class", num: 7, title: "إدارة الحصة بالإنجليزي",
-    sub: "لغة الصف وإدارة الحصة أونلاين",
+    key: "class", num: 7,
+    title: "إدارة الحصة بالإنجليزي", titleEn: "Class management in English",
+    sub: "لغة الصف وإدارة الحصة أونلاين", subEn: "Classroom language and running a class online",
     intro: "إدارة الحصة أونلاين بالإنجليزية: الكلام اللي بتقوله في الحصة، والتعامل مع الطالب وولي الأمر.",
+    introEn: "Running a class online in English: what you say in the lesson, and how to handle the student and the parent.",
     groups: [
-      { h: "اللي بتتعلمه", items: ["لغة الصف الإنجليزية اللي بتستخدمها كل حصة", "إدارة الحصة على Zoom والأدوات التفاعلية", "التعامل مع الطالب وولي الأمر باحترافية"] }
+      { h: "اللي بتتعلمه", hEn: "What you learn", items: ["لغة الصف الإنجليزية اللي بتستخدمها كل حصة", "إدارة الحصة على Zoom والأدوات التفاعلية", "التعامل مع الطالب وولي الأمر باحترافية"],
+        itemsEn: ["The English classroom language you use every lesson", "Running a class on Zoom and with interactive tools", "Working with students and parents professionally"] }
     ]
   },
   {
-    key: "islamic", num: 8, title: "دورة الدراسات الإسلامية بالإنجليزية",
-    sub: "العقيدة والفقه والسيرة بشرح إنجليزي",
+    key: "islamic", num: 8,
+    title: "دورة الدراسات الإسلامية بالإنجليزية", titleEn: "Islamic Studies in English",
+    sub: "العقيدة والفقه والسيرة بشرح إنجليزي", subEn: "Aqeedah, Fiqh and Seerah explained in English",
     intro: "الدراسات الإسلامية للناطقين بغير العربية: إزاي توصل المفاهيم صح وبلغة سهلة.",
+    introEn: "Islamic Studies for non-Arabic speakers: how to deliver the concepts correctly, in simple language.",
     groups: [
-      { h: "اللي بتتعلمه", items: ["العقيدة والفقه والسيرة بشرح إنجليزي", "تبسيط المفاهيم لغير الناطقين بالعربية", "أنشطة صفية تثبّت المعلومة"] }
+      { h: "اللي بتتعلمه", hEn: "What you learn", items: ["العقيدة والفقه والسيرة بشرح إنجليزي", "تبسيط المفاهيم لغير الناطقين بالعربية", "أنشطة صفية تثبّت المعلومة"],
+        itemsEn: ["Aqeedah, Fiqh and Seerah explained in English", "Simplifying concepts for non-native speakers", "Class activities that make it stick"] }
     ]
   },
   {
-    key: "canva", num: 9, title: "ورشة تصميم احترافي (Canva)",
-    sub: "مواد تعليمية ومنشورات بشكل احترافي",
+    key: "canva", num: 9,
+    title: "ورشة تصميم احترافي (Canva)", titleEn: "Professional design workshop (Canva)",
+    sub: "مواد تعليمية ومنشورات بشكل احترافي", subEn: "Teaching materials and posts that look professional",
     intro: "ورشة عملية على Canva: تصميم مواد الدبلومة والمنشورات بشكل احترافي من غير خبرة تصميم سابقة.",
+    introEn: "A hands-on Canva workshop: designing the diploma materials and posts professionally with no prior design experience.",
     groups: [
-      { h: "اللي بتتعلمه", items: ["أساسيات Canva خطوة بخطوة", "قوالب جاهزة لمواد الحصص والمنشورات", "هوية بصرية بسيطة لصفحتك أو أكاديميتك"] }
+      { h: "اللي بتتعلمه", hEn: "What you learn", items: ["أساسيات Canva خطوة بخطوة", "قوالب جاهزة لمواد الحصص والمنشورات", "هوية بصرية بسيطة لصفحتك أو أكاديميتك"],
+        itemsEn: ["Canva basics, step by step", "Ready-made templates for lesson materials and posts", "A simple visual identity for your page or academy"] }
     ]
   }
 ];
 
 /* ===== أدوات مساعدة ===== */
-function ar(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];});}
+function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+function num(n) { return isEn() ? String(n) : ar(n); }
 function waUrl(msg) {
   return "https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent(msg);
 }
@@ -97,6 +130,17 @@ function showToast(msg) {
   showToast._t = setTimeout(() => el.classList.remove("show"), 3600);
 }
 
+/* ===== روابط الواتساب (عربي / إنجليزي) ===== */
+function applyWaLinks(scope) {
+  (scope || document).querySelectorAll("[data-wa]").forEach((el) => {
+    const arMsg = el.getAttribute("data-wa") || "السلام عليكم، عايز أعرف تفاصيل الدبلومة الشاملة لأكاديمية حروف";
+    const enMsg = el.getAttribute("data-wa-en") || "Hello, I would like the details of the Comprehensive Diploma at Huroof International Academy.";
+    el.setAttribute("href", waUrl(isEn() ? enMsg : arMsg));
+    el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener");
+  });
+}
+
 /* ===== الوضع الليلي ===== */
 (function theme() {
   let saved = null;
@@ -105,7 +149,11 @@ function showToast(msg) {
   const btn = $("themeToggle");
   const sync = () => {
     const dark = document.documentElement.getAttribute("data-theme") === "dark";
-    if (btn) btn.setAttribute("aria-label", dark ? "الوضع النهاري" : "الوضع الليلي");
+    if (!btn) return;
+    const arLabel = dark ? "الوضع النهاري" : "الوضع الليلي";
+    const enLabel = dark ? "Switch to light mode" : "Switch to dark mode";
+    btn.setAttribute("aria-label", isEn() ? enLabel : arLabel);
+    btn.setAttribute("data-en-aria", enLabel);
   };
   sync();
   if (btn) btn.addEventListener("click", () => {
@@ -115,6 +163,7 @@ function showToast(msg) {
     try { localStorage.setItem("huroof:theme", dark ? "light" : "dark"); } catch (e) {}
     sync();
   });
+  window.__syncThemeLabel = sync;
 })();
 
 /* ===== الفيديو التعريفي ===== */
@@ -128,18 +177,11 @@ function showToast(msg) {
     f.loading = "lazy";
     f.allow = "accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;";
     f.allowFullscreen = true;
-    f.title = "الفيديو التعريفي بأكاديمية حروف الدولية";
+    f.title = L("الفيديو التعريفي بأكاديمية حروف الدولية", "Intro video — Huroof International Academy");
     stage.innerHTML = "";
     stage.appendChild(f);
   }
 })();
-
-/* ===== كل روابط الواتساب ===== */
-document.querySelectorAll("[data-wa]").forEach((el) => {
-  el.setAttribute("href", waUrl(el.getAttribute("data-wa") || "السلام عليكم، عايز أعرف تفاصيل الدبلومة الشاملة لأكاديمية حروف"));
-  el.setAttribute("target", "_blank");
-  el.setAttribute("rel", "noopener");
-});
 
 /* ===== محتوى الدبلومة: أيقونات + كروت التفاصيل ===== */
 const state = { read: {}, unlocked: { 1: true }, openKey: null, allOpen: false };
@@ -157,6 +199,7 @@ function saveState() {
 }
 function completedCount() { return COURSES.filter((c) => state.read[c.key]).length; }
 function isAllDone() { return completedCount() === COURSES.length; }
+function total() { return COURSES.length; }
 
 function buildGrid() {
   const grid = $("iconGrid");
@@ -168,14 +211,30 @@ function buildGrid() {
     b.className = "course-icon-btn";
     b.dataset.key = c.key;
     b.dataset.num = String(c.num);
+    const hint = state.read[c.key]
+      ? L("تمت القراءة", "Read")
+      : state.unlocked[c.num]
+        ? L("اقرأ التفاصيل", "Read the details")
+        : L("تُفتح بعد الدورة " + num(c.num - 1), "Unlocks after course " + (c.num - 1));
     b.innerHTML =
       '<span class="ci-done" hidden></span>' +
-      '<span class="ci-badge"><b>' + ar(c.num) + "</b></span>" +
-      '<span class="ci-text"><span class="ci-num">الدورة ' + c.num + " من " + COURSES.length + "</span>" +
-      '<span class="ci-title">' + c.title + "</span>" +
-      '<span class="ci-hint">' + (state.read[c.key] ? "تمت القراءة" : state.unlocked[c.num] ? "اقرأ التفاصيل" : "تُفتح بعد الدورة " + (c.num - 1)) + "</span></span>";
+      '<span class="ci-badge"><b>' + num(c.num) + "</b></span>" +
+      '<span class="ci-text"><span class="ci-num">' + L("الدورة " + num(c.num) + " من " + num(total()), "Course " + c.num + " of " + total()) + "</span>" +
+      '<span class="ci-title">' + L(c.title, c.titleEn) + "</span>" +
+      '<span class="ci-hint">' + hint + "</span></span>";
     b.addEventListener("click", () => openCourse(c.key));
     grid.appendChild(b);
+  });
+  if (state.openKey) markActive(state.openKey);
+}
+
+function markActive(key) {
+  document.querySelectorAll(".course-icon-btn").forEach((b) => {
+    const n = Number(b.dataset.num);
+    b.classList.toggle("active", b.dataset.key === key);
+    b.classList.toggle("locked", !state.unlocked[n] && !state.allOpen);
+    const d = b.querySelector(".ci-done");
+    if (d) d.hidden = !state.read[b.dataset.key];
   });
 }
 
@@ -185,23 +244,28 @@ function buildCards() {
   stack.innerHTML = "";
   COURSES.forEach((c) => {
     const card = document.createElement("article");
-    card.className = "detail-card";
+    card.className = "detail-card" + (state.openKey === c.key || state.allOpen ? " show" : "");
     card.id = "card-" + c.key;
-    const groups = c.groups.map((g) => '<div class="axis-card"><h4>' + g.h + '</h4><ul>' + g.items.map((i) => "<li>" + i + "</li>").join("") + "</ul></div>"
-    ).join("");
+    const groups = c.groups.map((g) => {
+      const items = isEn() ? (g.itemsEn || g.items) : g.items;
+      return '<div class="axis-card"><h4>' + L(g.h, g.hEn || g.h) + '</h4><ul>' + items.map((i) => "<li>" + i + "</li>").join("") + "</ul></div>";
+    }).join("");
+    const cTitle = L(c.title, c.titleEn);
     card.innerHTML =
-      '<div class="detail-head"><div><h3>' + c.title + "</h3><small>" + c.sub + "</small></div>" +
-      '<span class="pill">الدورة ' + c.num + " من " + COURSES.length + "</span></div>" +
+      '<div class="detail-head"><div><h3>' + cTitle + "</h3><small>" + L(c.sub, c.subEn) + "</small></div>" +
+      '<span class="pill">' + L("الدورة " + num(c.num) + " من " + num(total()), "Course " + c.num + " of " + total()) + "</span></div>" +
       '<div class="detail-body">' +
-        '<p>' + c.intro + "</p>" +
+        "<p>" + L(c.intro, c.introEn) + "</p>" +
         '<div class="axis-grid">' + groups + "</div>" +
         '<div class="confirm-box">' +
-          '<label class="confirm-label"><input type="checkbox" id="chk-' + c.key + '"> <span>أكدت إني قريت تفاصيل «' + c.title + '» كاملة</span></label>' +
-          '<button type="button" class="confirm-btn" id="btn-' + c.key + '" disabled>اقرأ التفاصيل (' + READ_WAIT_SECONDS + ' ثوانٍ)...</button>' +
+          '<label class="confirm-label"><input type="checkbox" id="chk-' + c.key + '"> <span>' + L("أكدت إني قريت تفاصيل «" + c.title + "» كاملة", "I've read the full details of “" + c.titleEn + "”") + "</span></label>" +
+          '<button type="button" class="confirm-btn" id="btn-' + c.key + '" disabled>' + L("اقرأ التفاصيل (" + num(READ_WAIT_SECONDS) + " ثوانٍ)...", "Reading (" + READ_WAIT_SECONDS + "s)...") + "</button>" +
         "</div>" +
         '<div class="detail-foot">' +
-          '<a class="btn-wa" data-wa="السلام عليكم، عايز أستفسر عن ' + c.title + ' في الدبلومة الشاملة لأكاديمية حروف"> استفسر عن الدورة واتساب</a>' +
-          (c.num < COURSES.length ? '<button type="button" class="btn-ghost" id="next-' + c.key + '">الدورة اللي بعدها </button>' : '<a class="btn-ghost" href="#unlockCard">خطوات الاشتراك </a>') +
+          '<a class="btn-wa" data-wa="السلام عليكم، عايز أستفسر عن ' + c.title + ' في الدبلومة الشاملة لأكاديمية حروف" data-wa-en="Hello, I have a question about the ' + c.titleEn + ' course in the Comprehensive Diploma.">' + L("استفسر عن الدورة واتساب", "Ask about this course") + "</a>" +
+          (c.num < total()
+            ? '<button type="button" class="btn-ghost" id="next-' + c.key + '">' + L("الدورة اللي بعدها", "Next course") + "</button>"
+            : '<a class="btn-ghost" href="#unlockCard">' + L("خطوات الاشتراك", "Enrolment steps") + "</a>") +
         "</div>" +
       "</div>";
     stack.appendChild(card);
@@ -215,19 +279,19 @@ function buildCards() {
       const nxt = COURSES.find((x) => x.num === c.num + 1);
       if (nxt) openCourse(nxt.key);
     });
+    if (state.read[c.key] && btn.dataset.ready !== "1") {
+      btn.dataset.ready = "1";
+      btn.textContent = L("تأكيد القراءة والانتقال للدورة اللي بعدها", "Confirm and go to the next course");
+    }
   });
-  stack.querySelectorAll("[data-wa]").forEach((el) => {
-    el.setAttribute("href", waUrl(el.getAttribute("data-wa")));
-    el.setAttribute("target", "_blank");
-    el.setAttribute("rel", "noopener");
-  });
+  applyWaLinks(stack);
 }
 
 function openCourse(key) {
   const c = COURSES.find((x) => x.key === key);
   if (!c) return;
   if (!state.unlocked[c.num] && !state.allOpen) {
-    showToast("الدورة دي بتفتح بعد ما تأكد قراءة الدورة " + (c.num - 1));
+    showToast(L("الدورة دي بتفتح بعد ما تأكد قراءة الدورة " + num(c.num - 1), "This course unlocks after you confirm course " + (c.num - 1)));
     return;
   }
   state.openKey = key;
@@ -238,7 +302,7 @@ function openCourse(key) {
     card.scrollIntoView({ behavior: "smooth", block: "center" });
     startWait(key);
   }
-  document.querySelectorAll(".course-icon-btn").forEach((b) => b.classList.toggle("active", b.dataset.key === key));
+  markActive(key);
 }
 
 function startWait(key) {
@@ -246,13 +310,13 @@ function startWait(key) {
   if (!btn || btn.dataset.ready === "1") return;
   let left = READ_WAIT_SECONDS;
   btn.disabled = true;
-  btn.textContent = "اقرأ التفاصيل (" + left + " ثوانٍ)...";
+  btn.textContent = L("اقرأ التفاصيل (" + num(left) + " ثوانٍ)...", "Reading (" + left + "s)...");
   const t = setInterval(() => {
     left -= 1;
-    if (left > 0) { btn.textContent = "اقرأ التفاصيل (" + left + " ثوانٍ)..."; return; }
+    if (left > 0) { btn.textContent = L("اقرأ التفاصيل (" + num(left) + " ثوانٍ)...", "Reading (" + left + "s)..."); return; }
     clearInterval(t);
     btn.dataset.ready = "1";
-    btn.textContent = "تأكيد القراءة والانتقال للدورة اللي بعدها";
+    btn.textContent = L("تأكيد القراءة والانتقال للدورة اللي بعدها", "Confirm and go to the next course");
     const chk = $("chk-" + key);
     btn.disabled = !(chk && chk.checked);
   }, 1000);
@@ -262,41 +326,44 @@ function confirmCourse(key) {
   const c = COURSES.find((x) => x.key === key);
   if (!c) return;
   const chk = $("chk-" + key);
-  if (!chk || !chk.checked) { showToast("علّم على المربع الأول بعد ما تقرأ التفاصيل"); return; }
+  if (!chk || !chk.checked) {
+    showToast(L("علّم على المربع الأول بعد ما تقرأ التفاصيل", "Tick the box first, after you've read the details"));
+    return;
+  }
   state.read[key] = true;
   saveState();
-  state.unlocked[Math.min(c.num + 1, COURSES.length)] = true;
+  state.unlocked[Math.min(c.num + 1, total())] = true;
   render();
   const nxt = COURSES.find((x) => x.num === c.num + 1);
-  if (nxt) { showToast("تمام، الدورة " + nxt.num + " اتفتحت"); openCourse(nxt.key); }
-  else { showToast("كمّلت كل الدورات — خطوات الاشتراك ظهرت تحت"); }
+  if (nxt) {
+    showToast(L("تمام، الدورة " + num(nxt.num) + " اتفتحت", "Course " + nxt.num + " is now unlocked"));
+    openCourse(nxt.key);
+  } else {
+    showToast(L("كمّلت كل الدورات — خطوات الاشتراك ظهرت تحت", "You've finished all the courses — the enrolment steps are below"));
+  }
 }
 
 function render() {
   buildGrid();
+  buildCards();
   const done = completedCount();
-  const total = COURSES.length;
-  const pct = Math.round((done / total) * 100);
+  const pct = Math.round((done / total()) * 100);
   const fill = $("progressFill");
   const label = $("progressLabel");
   const hint = $("progressHint");
   if (fill) fill.style.width = pct + "%";
-  if (label) label.textContent = "التقدم: " + done + " / " + total + " دورات";
+  if (label) label.textContent = L("التقدم: " + num(done) + " / " + num(total()) + " دورات", "Progress: " + done + " / " + total() + " courses");
   if (hint) hint.textContent = isAllDone()
-    ? "تم تأكيد قراءة " + total + " من " + total + " دورات — خطوات الاشتراك جاهزة تحت "
-    : "اقرأ الدورة المفتوحة، علّم على المربع، واضغط تأكيد — وهتفتح اللي بعدها.";
+    ? L("تم تأكيد قراءة " + num(total()) + " من " + num(total()) + " دورات — خطوات الاشتراك جاهزة تحت ", "All " + total() + " courses confirmed — the enrolment steps are ready below")
+    : L("اقرأ الدورة المفتوحة، علّم على المربع، واضغط تأكيد — وهتفتح اللي بعدها.", "Read the open course, tick the box, then confirm — the next one unlocks.");
   const unlock = $("unlockCard");
   if (unlock) unlock.classList.toggle("show", isAllDone());
   if (state.openKey) {
     document.querySelectorAll(".detail-card").forEach((el) => el.classList.toggle("show", el.id === "card-" + state.openKey));
-    document.querySelectorAll(".course-icon-btn").forEach((b) => {
-      const n = Number(b.dataset.num);
-      b.classList.toggle("active", b.dataset.key === state.openKey);
-      b.classList.toggle("locked", !state.unlocked[n] && !state.allOpen);
-      const d = b.querySelector(".ci-done");
-      if (d) d.hidden = !state.read[b.dataset.key];
-    });
+    markActive(state.openKey);
   }
+  const allBtn = $("viewAllBtn");
+  if (allBtn) allBtn.textContent = state.allOpen ? L("رجوع للتسلسل", "Back to the sequence") : L("عرض كل الدورات", "Show all courses");
 }
 
 /* عرض كل الدورات دفعة واحدة */
@@ -304,11 +371,11 @@ const allBtn = $("viewAllBtn");
 if (allBtn) allBtn.addEventListener("click", () => {
   state.allOpen = !state.allOpen;
   allBtn.classList.toggle("all-on", state.allOpen);
-  allBtn.textContent = state.allOpen ? "رجوع للتسلسل" : "عرض كل الدورات";
+  allBtn.textContent = state.allOpen ? L("رجوع للتسلسل", "Back to the sequence") : L("عرض كل الدورات", "Show all courses");
   if (state.allOpen) {
     document.querySelectorAll(".detail-card").forEach((el) => el.classList.add("show"));
     document.querySelectorAll(".course-icon-btn").forEach((b) => b.classList.remove("locked"));
-    showToast("كل الدورات مفتوحة للعرض — التأكيد لسه بالترتيب");
+    showToast(L("كل الدورات مفتوحة للعرض — التأكيد لسه بالترتيب", "All courses are open to browse — confirming still follows the order"));
   } else if (state.openKey) {
     document.querySelectorAll(".detail-card").forEach((el) => el.classList.toggle("show", el.id === "card-" + state.openKey));
     render();
@@ -323,15 +390,25 @@ if (allBtn) allBtn.addEventListener("click", () => {
   $("codeVal").textContent = DISCOUNT_CODE;
   $("copyCode").addEventListener("click", () => {
     navigator.clipboard?.writeText(DISCOUNT_CODE).then(
-      () => showToast("تم نسخ الكود"),
-      () => showToast("انسخ الكود يدوي: " + DISCOUNT_CODE)
+      () => showToast(L("تم نسخ الكود", "Code copied")),
+      () => showToast(L("انسخ الكود يدوي: " + DISCOUNT_CODE, "Copy the code manually: " + DISCOUNT_CODE))
     );
   });
-  $("sendCode").setAttribute("href", waUrl("السلام عليكم، كود الخصم بتاعي: " + DISCOUNT_CODE + " — عايز أشترك في الدبلومة الشاملة"));
+  const send = $("sendCode");
+  send.setAttribute("data-wa", "السلام عليكم، كود الخصم بتاعي: " + DISCOUNT_CODE + " — عايز أشترك في الدبلومة الشاملة");
+  send.setAttribute("data-wa-en", "Hello, my discount code is " + DISCOUNT_CODE + " — I'd like to join the Comprehensive Diploma.");
 })();
 
 buildCards();
 render();
+applyWaLinks(document);
+
+/* عند تغيير اللغة: أعد بناء كل المحتوى الديناميكي */
+if (I && I.onChange) I.onChange(() => {
+  render();
+  applyWaLinks(document);
+  if (window.__syncThemeLabel) window.__syncThemeLabel();
+});
 
 /* keep the floating WhatsApp pill from covering in-page buttons */
 (function () {
