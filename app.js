@@ -431,3 +431,27 @@ if (I && I.onChange) I.onChange(() => {
   window.addEventListener('resize', later);
   setTimeout(check, 350);
 })();
+
+/* ===== قائمة الموقع (الأقسام) ===== */
+(function siteMenu() {
+  const btn = $("menuBtn");
+  const panel = $("siteMenu");
+  const back = $("menuBackdrop");
+  if (!btn || !panel) return;
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (back) back.hidden = !open;
+    document.body.classList.toggle("menu-open", open);
+  };
+  btn.addEventListener("click", () => setOpen(panel.hidden));
+  panel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  if (back) back.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { setOpen(false); btn.focus(); } });
+  document.addEventListener("click", (e) => {
+    if (panel.hidden) return;
+    if (panel.contains(e.target) || btn.contains(e.target)) return;
+    setOpen(false);
+  });
+  window.addEventListener("resize", () => { if (!panel.hidden && window.innerWidth > 900) setOpen(false); });
+})();

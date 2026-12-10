@@ -342,3 +342,27 @@ html[data-lang="en"] .detail-body p{line-height:1.8}
 @media (max-width:760px){
   html[data-lang="en"] .wa-float{right:12px}
 }
+
+/* ---------- site menu ---------- */
+.top-actions .menu-btn{width:34px;height:34px;display:grid;place-items:center;padding:0;line-height:1}
+.top-actions .menu-btn svg{display:block}
+.top-actions .menu-btn[aria-expanded="true"]{background:rgba(240,212,146,.3);border-color:var(--gold-light)}
+.site-menu{position:absolute;top:calc(100% + 10px);inset-inline-end:18px;width:min(340px,calc(100vw - 36px));background:linear-gradient(180deg,var(--primary-dark),#08353E);border:1.5px solid var(--gold);border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.45);padding:10px;z-index:80;display:grid;gap:3px;animation:menuDrop .2s ease}
+.site-menu[hidden]{display:none}
+@keyframes menuDrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.site-menu-title{font-size:.7rem;font-weight:900;letter-spacing:1.6px;color:var(--gold-light);padding:6px 12px 9px;border-bottom:1px solid rgba(240,212,146,.22);margin-bottom:4px}
+html[data-lang="en"] .site-menu-title{letter-spacing:1.2px}
+.site-menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:#EAF6F7;font-size:.93rem;font-weight:800;transition:.18s;border:1px solid transparent}
+.site-menu a:hover,.site-menu a:focus-visible{background:rgba(240,212,146,.14);border-color:rgba(240,212,146,.35);color:#fff;outline:none}
+.site-menu .sm-ic{color:var(--gold);font-size:.58rem;flex:0 0 auto}
+.site-menu a.site-menu-wa{margin-top:7px;justify-content:center;color:#fff;border:0}
+.site-menu a.site-menu-wa:hover{background:linear-gradient(135deg,#25D366,#16A34A);border:0}
+.menu-backdrop{position:fixed;inset:0;background:rgba(4,25,30,.5);z-index:40;border:0}
+.menu-backdrop[hidden]{display:none}
+@media (min-width:761px){.menu-backdrop{display:none!important}}
+@media (max-width:760px){
+  .top-actions .menu-btn{width:30px;height:30px}
+  .site-menu{position:absolute;top:calc(100% + 6px);inset-inline:10px;width:auto;max-height:calc(100vh - 130px);overflow:auto;border-radius:18px;padding:12px}
+  .site-menu a{font-size:.95rem;padding:11px 13px}
+}
+@media (max-width:760px){body.menu-open{overflow:hidden}}
