@@ -205,14 +205,16 @@
 
   /* ---------- أيقونة مجيب: شخص لابس سماعة ---------- */
   var AVATAR =
-    '<svg class="mj-av-svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-      '<path d="M11.4 45.2c0-6.8 5.6-10.9 12.6-10.9s12.6 4.1 12.6 10.9"/>' +
-      '<circle cx="24" cy="21.6" r="6.8"/>' +
-      '<path d="M15.4 20.2a8.7 8.7 0 0 1 17.2 0"/>' +
-      '<circle cx="15" cy="22" r="2.9" fill="currentColor" stroke="none"/>' +
-      '<circle cx="33" cy="22" r="2.9" fill="currentColor" stroke="none"/>' +
-      '<path d="M33.2 24.6c0 3.2-2.2 5-5 5.4"/>' +
-      '<circle cx="27.2" cy="30.2" r="1.7" fill="currentColor" stroke="none"/>' +
+    '<svg class="mj-av-svg" viewBox="0 0 48 48" fill="currentColor" stroke="none" aria-hidden="true" focusable="false">' +
+      '<path d="M12.2 45.6c0-6.7 5.4-10.7 11.8-10.7s11.8 4 11.8 10.7z"/>' +
+      '<circle cx="24" cy="22.6" r="6.4"/>' +
+      '<g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">' +
+        '<path d="M14.8 24.2v-3.1a9.2 9.2 0 0 1 18.4 0v3.1"/>' +
+        '<path d="M33.2 25.6c0 3-2.1 4.8-4.8 5.2"/>' +
+      '</g>' +
+      '<circle cx="28" cy="31.2" r="1.9"/>' +
+      '<g fill="#0B3F49"><circle cx="14.8" cy="23.6" r="3.3"/><circle cx="33.2" cy="23.6" r="3.3"/></g>' +
+      '<g fill="currentColor"><circle cx="14.8" cy="23.6" r="2.1"/><circle cx="33.2" cy="23.6" r="2.1"/></g>' +
     '</svg>';
 
   /* ---------- الحالة ---------- */
