@@ -130,6 +130,7 @@ h1,h2,h3,.serif{font-family:'Amiri','Cairo',serif}
 .pill{background:rgba(255,255,255,.12);border:1px solid rgba(240,212,146,.5);color:var(--gold-light);border-radius:999px;padding:4px 13px;font-size:.78rem;font-weight:800;white-space:nowrap}
 .video-stage{position:relative;width:100%;padding-top:56.25%;background:#04222A}
 .video-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#04222A}
 .video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;background:radial-gradient(circle at center,#0E6270 0%,#04222A 78%)}
 .play-orb{width:86px;height:86px;border-radius:50%;background:var(--gold-grad);color:#1E1300;display:grid;place-items:center;font-size:2.1rem;margin-bottom:14px;box-shadow:0 0 0 11px rgba(240,212,146,.18),0 10px 28px rgba(0,0,0,.38)}
 .video-placeholder h3{font-size:1.3rem;color:var(--gold-light);margin-bottom:6px}

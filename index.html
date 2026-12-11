@@ -14,7 +14,7 @@
 <meta property="og:image" content="assets/logo-badge.png">
 <link rel="icon" href="assets/logo-badge.png" type="image/png">
 <link rel="stylesheet" href="fonts.css?v=2">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 <link rel="stylesheet" href="assets/mujeeb.css?v=3">
 </head>
 <body>
@@ -147,12 +147,10 @@
         <span class="pill" data-en="Intro video">فيديو تعريفي</span>
       </div>
       <div class="video-stage" id="videoStage">
-        <div class="video-placeholder">
-          <div class="play-orb">▶</div>
-          <h3 data-en="Intro video goes here">مكان الفيديو التعريفي</h3>
-          <p data-en="Send the video link (YouTube or any host) and it goes right here — it plays inside the page like a normal player.">ارفع الفيديو (يوتيوب أو أي منصة استضافة) وابعتلي اللينك، وأنا أركّبه هنا في دقيقة — هيشتغل مشغّل عادي جوه الصفحة.</p>
-          <span class="slot-note" data-en="Just the video embed link">محتاج: رابط تضمين الفيديو فقط</span>
-        </div>
+        <video controls playsinline preload="metadata" poster="assets/huroof-intro-poster.jpg" aria-label="الفيديو التعريفي بأكاديمية حروف الدولية">
+          <source src="assets/huroof-intro.mp4" type="video/mp4">
+          <span data-en="Your browser can't play this video.">متصفحك مش قادر يشغّل الفيديو.</span>
+        </video>
       </div>
       <div class="video-foot">
         <span data-en="Don't want to wait? The full diploma details are below">مش عايز تستنى؟ كل تفاصيل الدبلومة مكتوبة تحت </span>
