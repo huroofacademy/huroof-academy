@@ -203,6 +203,18 @@
 
   var WA_AFTER = { fallback: 1, oos: 1, fees: 1, contact: 1, enrol: 1, certificate: 1 };
 
+  /* ---------- أيقونة مجيب: شخص لابس سماعة ---------- */
+  var AVATAR =
+    '<svg class="mj-av-svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<path d="M11.4 45.2c0-6.8 5.6-10.9 12.6-10.9s12.6 4.1 12.6 10.9"/>' +
+      '<circle cx="24" cy="21.6" r="6.8"/>' +
+      '<path d="M15.4 20.2a8.7 8.7 0 0 1 17.2 0"/>' +
+      '<circle cx="15" cy="22" r="2.9" fill="currentColor" stroke="none"/>' +
+      '<circle cx="33" cy="22" r="2.9" fill="currentColor" stroke="none"/>' +
+      '<path d="M33.2 24.6c0 3.2-2.2 5-5 5.4"/>' +
+      '<circle cx="27.2" cy="30.2" r="1.7" fill="currentColor" stroke="none"/>' +
+    '</svg>';
+
   /* ---------- الحالة ---------- */
   var store = [];          // {role:"user", text} | {role:"bot", id, wa}
   var els = {};
@@ -230,7 +242,7 @@
     els.root = mk("div", "mj-root");
 
     els.launcher = mk("button", "mj-launcher",
-      '<span class="mj-l-av" aria-hidden="true">م</span><span class="mj-l-tx"></span><span class="mj-dot" aria-hidden="true"></span>');
+      '<span class="mj-l-av" aria-hidden="true">' + AVATAR + '</span><span class="mj-l-tx"></span><span class="mj-dot" aria-hidden="true"></span>');
     els.launcher.type = "button";
     els.launcher.setAttribute("aria-expanded", "false");
     els.launcher.setAttribute("aria-controls", "mjPanel");
@@ -243,7 +255,7 @@
     els.panel.setAttribute("aria-labelledby", "mjTitle");
     els.panel.innerHTML =
       '<header class="mj-head">' +
-        '<span class="mj-head-av" aria-hidden="true">م</span>' +
+        '<span class="mj-head-av" aria-hidden="true">' + AVATAR + '</span>' +
         '<div class="mj-head-t"><strong id="mjTitle"></strong><span class="mj-sub"></span></div>' +
         '<button type="button" class="mj-close" aria-label="">✕</button>' +
       '</header>' +
