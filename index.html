@@ -283,6 +283,68 @@ html[data-lang="en"] .wa-float{left:auto;right:18px}
   .wa-float{font-size:.82rem;padding:10px 14px}
   .cta-panel{padding:26px 18px}
 }
+
+/* training team */
+.teamsec{background:var(--soft)}
+:root[data-theme="dark"] .teamsec{background:rgba(240,212,146,.05)}
+.team-hero{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:26px;padding:28px;box-shadow:var(--shadow)}
+.tphoto{width:260px;max-width:100%;border-radius:22px;overflow:hidden;flex:none;border:3px solid var(--gold);box-shadow:0 14px 34px rgba(6,46,54,.16)}
+.tphoto img{width:100%;height:auto;display:block}
+.tmain{min-width:0}
+.teyebrow{display:inline-block;background:var(--hl);border:1px solid rgba(200,163,78,.45);color:var(--gold-dark);font-size:.74rem;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+:root[data-theme="dark"] .teyebrow{color:var(--gold-light);border-color:rgba(240,212,146,.4)}
+.tmain h2{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:700}
+.trole{color:var(--gold-dark);font-weight:800;font-size:.95rem;margin-top:4px}
+:root[data-theme="dark"] .trole{color:var(--gold-light)}
+.tpos{color:var(--mut);font-size:.9rem;margin-top:6px}
+.tmain .bio{margin-top:12px;font-size:.95rem;line-height:1.95;max-width:78ch}
+.thl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.thl span{background:var(--bg-alt);border:1px solid var(--line);font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.tblock{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+:root[data-theme="dark"] .tblock{background:var(--card)}
+.tblock h4{font-size:.9rem;color:var(--gold-dark);margin-bottom:8px;font-weight:900}
+:root[data-theme="dark"] .tblock h4{color:var(--gold-light)}
+.tblock ul{margin:0;padding-inline-start:16px}
+.tblock li{font-size:.84rem;color:var(--mut);margin-bottom:5px;line-height:1.7}
+.ttools{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+.ttools h4{font-size:.9rem;color:var(--gold-dark);margin-bottom:10px;font-weight:900}
+:root[data-theme="dark"] .ttools h4{color:var(--gold-light)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--hl);border:1px solid rgba(200,163,78,.35);font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px}
+/* ===== floating buttons: compact circles so they never sit on text ===== */
+body .wa-float{width:56px;height:56px;min-width:56px;padding:0;border-radius:50%;justify-content:center;gap:0;bottom:14px;left:14px;border-width:2.5px;font-size:0;line-height:0;overflow:hidden}
+body .wa-float svg{width:26px;height:26px;display:block;flex:none}
+body .wa-float .wa-tx{display:none}
+body .wa-float:hover{width:auto;min-width:0;padding:8px 15px;border-radius:999px;gap:8px;font-size:.82rem;line-height:1.2}
+body .wa-float:hover .wa-tx{display:inline}
+html[data-lang="en"] body .wa-float{left:auto;right:14px}
+body .mj-launcher{width:56px;height:56px;padding:0;border-radius:50%;justify-content:center;gap:0;font-size:0;bottom:14px;inset-inline-start:14px;border-width:2.5px}
+body .mj-launcher .mj-l-av{width:42px;height:42px;border:0}
+body .mj-launcher .mj-l-tx{display:none}
+body .mj-launcher .mj-dot{position:absolute;top:7px;inset-inline-end:7px}
+body .mj-launcher:hover{width:auto;padding:6px 15px 6px 6px;border-radius:999px;gap:8px;font-size:.82rem}
+body .mj-launcher:hover .mj-l-tx{display:inline}
+body .mj-panel{bottom:80px;inset-inline-start:14px}
+/* hero: keep the stats above the floating buttons */
+.hero{padding-bottom:calc(58px + 46px)}
+/* floats fade out while the reader scrolls down through the page */
+body .wa-float,body .mj-launcher{transition:opacity .22s ease,transform .22s ease}
+body .wa-float.floats-off,body .mj-launcher.floats-off{opacity:0;transform:translateY(18px);pointer-events:none}
+/* breathing room so no line ends up under the buttons */
+.sec{padding-bottom:calc(58px + 30px)}
+footer{padding-bottom:calc(26px + 46px)}
+@media(max-width:640px){
+  .sec{padding-bottom:calc(42px + 30px)}
+  body .wa-float{width:52px;height:52px;min-width:52px;bottom:12px;left:12px}
+  body .wa-float svg{width:24px;height:24px}
+  body .mj-launcher{width:52px;height:52px;bottom:12px;inset-inline-start:12px}
+  body .mj-launcher .mj-l-av{width:38px;height:38px}
+  body .mj-panel{bottom:74px;inset-inline-start:12px}
+  .hero{padding-bottom:calc(44px + 42px)}
+}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr}}
+@media(max-width:760px){.tphoto{width:210px}.team-hero{grid-template-columns:1fr;text-align:center;justify-items:center;gap:18px;padding:24px 18px}.thl{justify-content:center}}
 </style>
 </head>
 <body>
@@ -301,6 +363,7 @@ html[data-lang="en"] .wa-float{left:auto;right:18px}
       <a class="nav-a" href="#outcomes" data-en="What you gain">المميزات</a>
       <a class="nav-a" href="#start" data-en="How to start">كيف تبدأ</a>
       <a class="nav-a" href="#faq" data-en="FAQ">الأسئلة</a>
+      <a class="nav-a" href="#team" data-en="Training team">فريق التدريب</a>
       <a class="nav-a" href="#about" data-en="About us">من نحن</a>
     </nav>
     <div class="nav-tools">
@@ -360,6 +423,67 @@ html[data-lang="en"] .wa-float{left:auto;right:18px}
         <div class="founder-txt">
           <strong data-en="Dr. Bahaa El-Din Mohammed">د. بهاء الدين محمد</strong>
           <span data-en="Founder of Huroof International Academy — teacher of Quran and Tajweed for non-Arabic speakers">مؤسس أكاديمية حروف الدولية — معلم القرآن والتجويد للناطقين بغير العربية</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRAINING TEAM ===== -->
+  <section class="sec teamsec" id="team">
+    <div class="wrap">
+      <article class="team-hero">
+        <div class="tphoto"><img src="https://huroofacademy.github.io/huroof-academy/assets/dr-wafaa-final.jpg" alt="د. وفاء محمد حافظ رسلان" data-en-alt="Dr. Wafaa Mohamed Hafez Raslan" width="260" height="272" loading="lazy"></div>
+        <div class="tmain">
+          <span class="teyebrow" data-en="Training team">فريق التدريب</span>
+          <h2 data-en="Dr. Wafaa Mohamed Hafez Raslan">د. وفاء محمد حافظ رسلان</h2>
+          <p class="trole" data-en="International certified trainer &amp; educational consultant">مدربة دولية معتمدة ومستشارة تعليمية</p>
+          <p class="tpos" data-en="Lecturer and certified trainer in Arabic, Tajweed and Islamic Studies for non-Arabic speakers">محاضِرة ومدرِّبة معتمدة في اللغة العربية والتجويد والدراسات الإسلامية لغير الناطقين بالعربية</p>
+          <p class="bio" data-en="She memorised the Holy Quran at the age of ten, studied Tajweed and Islamic Studies at Al-Azhar University, then specialised in the English Department, earning her MA and PhD in English, American, British and Irish literature — bringing together Islamic scholarship and language. She has taught in person and online to students from many cultural and linguistic backgrounds, and spent four years at the dawah centres in Doha, Qatar, where she trained and taught more than 10,000 students of different nationalities and cultures.">حفظت القرآن الكريم في سن العاشرة، ودرست التجويد والدراسات الإسلامية بجامعة الأزهر، ثم تخصصت في قسم اللغة الإنجليزية بحصولها على درجتي الماجستير والدكتوراه في الأدب الإنجليزي والأمريكي والبريطاني والأيرلندي — فجمعت بين الثقافة الشرعية واللغة. درّست حضوريًا وعبر الإنترنت لطلاب من خلفيات ثقافية ولغوية متعددة، وعملت أربع سنوات في مراكز الدعوة بالدوحة – قطر، درّبت خلالها أكثر من عشرة آلاف طالب وطالبة من جنسيات وثقافات متنوعة.</p>
+          <div class="thl">
+            <span data-en="Al-Azhar University">جامعة الأزهر</span>
+            <span data-en="London, United Kingdom">لندن، المملكة المتحدة</span>
+            <span data-en="American University in Cairo">الجامعة الأمريكية بالقاهرة</span>
+            <span data-en="Doha, Qatar">الدوحة – قطر</span>
+          </div>
+        </div>
+      </article>
+      <div class="tgrid">
+        <div class="tblock">
+          <h4 data-en="Key certificates">أهم الشهادات</h4>
+          <ul>
+            <li data-en="Diploma in Teaching Arabic to Non-Native Speakers">دبلوم تعليم اللغة العربية لغير الناطقين بها</li>
+            <li data-en="Diploma in Islamic Studies in English and Islamic Translation — London, United Kingdom">دبلوم الدراسات الإسلامية باللغة الإنجليزية والترجمة الإسلامية – لندن، المملكة المتحدة</li>
+            <li data-en="Digital Teacher certificate from the Egyptian-European Society, affiliated with the American University in Cairo">شهادة المعلم الرقمي من الجمعية المصرية الأوروبية التابعة للجامعة الأمريكية بالقاهرة</li>
+            <li data-en="Training of Trainers (TOT)">إعداد المدربين (TOT)</li>
+            <li data-en="Ijazah in Al-Tuhfah">الإجازة في التحفة</li>
+            <li data-en="Advanced Tajweed courses through international academies">دورات متقدمة في التجويد عبر أكاديميات دولية</li>
+          </ul>
+        </div>
+        <div class="tblock">
+          <h4 data-en="Areas of specialisation">مجالات التخصص</h4>
+          <ul>
+            <li data-en="Teaching the Holy Quran and Tajweed to non-Arabic speakers">تعليم القرآن الكريم والتجويد لغير الناطقين بالعربية</li>
+            <li data-en="Applying the Noor al-Bayan method for accurate reading and pronunciation">تطبيق منهج نور البيان لإتقان القراءة والنطق الصحيح</li>
+            <li data-en="Teaching the Tareeq al-Arabiyyah series up to advanced levels">تدريس سلاسل الطريق إلى العربية حتى المستويات المتقدمة</li>
+            <li data-en="Simplified Islamic Studies for non-Arab children and adults">التدريس المبسّط للدراسات الإسلامية للأطفال الأعاجم والكبار</li>
+            <li data-en="Preparing and training teachers in modern interactive teaching methods">إعداد وتدريب المعلمين على مناهج التدريس التفاعلية الحديثة</li>
+            <li data-en="Excellence in digital education and artificial intelligence">التميز في التعليم الرقمي والذكاء الاصطناعي</li>
+          </ul>
+        </div>
+        <div class="tblock">
+          <h4 data-en="Professional experience">الخبرة العملية</h4>
+          <ul>
+            <li data-en="Delivering training programmes at the School of Continuing Education, American University in Cairo">تقديم برامج تدريبية في مدرسة التعليم المستمر بالجامعة الأمريكية بالقاهرة</li>
+            <li data-en="Educational initiatives with a number of Egyptian universities">التعاون مع بعض الجامعات المصرية بمبادرات تعليمية</li>
+            <li data-en="Secretary of the Authorship and Translation Committee, Islamic Culture Centres — Doha">أمينة لجنة التأليف والترجمة بمراكز الثقافة الإسلامية – الدوحة</li>
+            <li data-en="Educational and charitable activities with institutions in Doha, Qatar">المشاركة في أنشطة تعليمية وخيرية بمؤسسات في الدوحة – قطر</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ttools">
+        <h4 data-en="Digital tools">الأدوات الرقمية</h4>
+        <div class="chips">
+          <span>Brisk It</span><span>Gamma AI</span><span>Magic School AI</span><span>Educaplay</span><span>Wordwall</span><span>Kahoot</span><span>Quizizz</span><span>Zoom</span><span>Canva</span>
         </div>
       </div>
     </div>
@@ -623,7 +747,8 @@ html[data-lang="en"] .wa-float{left:auto;right:18px}
         <p data-en="Skills that change the way you teach — and the way you work.">مهارات بتغيّر طريقة تدريسك، وطريقة شغلك.</p>
       </div>
       <div class="out">
-        <div class="o"><span class="tick">✓</span><div><b data-en="Intensive hands-on training">تدريب عملي شامل ومكثف</b><span data-en="Not theory only — you actually practise teaching">مش نظري بس — بتتدرب على الحصة فعلًا</span></div></div>
+                <div class="o"><span class="tick">✓</span><div><b data-en="Training with a certified international trainer">تدريب على يد مدربة دولية معتمدة</b><span data-en="Dr. Wafaa Mohamed Hafez Raslan — certified international trainer and educational consultant">د. وفاء محمد حافظ رسلان — مدربة دولية معتمدة ومستشارة تعليمية</span></div></div>
+<div class="o"><span class="tick">✓</span><div><b data-en="Intensive hands-on training">تدريب عملي شامل ومكثف</b><span data-en="Not theory only — you actually practise teaching">مش نظري بس — بتتدرب على الحصة فعلًا</span></div></div>
         <div class="o"><span class="tick">✓</span><div><b data-en="2.5–3 months + one-to-one follow-up">من ٢.٥ لـ ٣ شهور + متابعة فردية</b><span data-en="Follow-up with every trainee, not a group only">متابعة مع كل متدرب، مش جروب بس</span></div></div>
         <div class="o"><span class="tick">✓</span><div><b data-en="An accredited certificate of completion">شهادة إتمام معتمدة</b><span data-en="From the academy, accredited by TTU — Al-Azhar University">من الأكاديمية، باعتماد TTU — جامعة الأزهر</span></div></div>
         <div class="o"><span class="tick">✓</span><div><b data-en="Work opportunities through the academy">فرص عمل من خلال الأكاديمية</b><span data-en="Opportunities after graduation, as the academy needs them">فرص بتتاح بعد التخرج حسب احتياج الأكاديمية</span></div></div>
@@ -807,7 +932,8 @@ html[data-lang="en"] .wa-float{left:auto;right:18px}
         <a href="#program" data-en="Diploma content">محتوى الدبلومة</a>
         <a href="#outcomes" data-en="What you gain">المميزات</a>
         <a href="#start" data-en="How to start">كيف تبدأ</a>
-        <a href="#faq" data-en="FAQ">الأسئلة الشائعة</a>
+        <a href="#team"><span data-en="Training team">فريق التدريب</span><span class="ar">◆</span></a>
+      <a href="#faq" data-en="FAQ">الأسئلة الشائعة</a>
       </div>
       <div>
         <h4 data-en="Contact">تواصل</h4>
@@ -823,7 +949,7 @@ html[data-lang="en"] .wa-float{left:auto;right:18px}
   </div>
 </footer>
 
-<a class="wa-float" data-wa="السلام عليكم، عايز أعرف تفاصيل الدبلومة الشاملة لأكاديمية حروف الدولية" data-wa-en="Hello, I would like the details of the Comprehensive Diploma at Huroof International Academy." data-en="Chat on WhatsApp">كلّمنا واتساب</a>
+<a class="wa-float" data-wa="السلام عليكم، عايز أعرف تفاصيل الدبلومة الشاملة لأكاديمية حروف الدولية" data-wa-en="Hello, I would like the details of the Comprehensive Diploma at Huroof International Academy."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.4 1.3-1.94 1.35-.5.05-.98.23-2.8-.59-2.2-.98-3.58-3.32-3.69-3.47-.11-.15-.88-1.2-.88-2.29 0-1.09.57-1.62.77-1.84.2-.22.43-.28.58-.28.15 0 .3 0 .43.01.14.01.32-.05.5.38.18.43.62 1.51.68 1.62.06.11.1.24.02.39-.08.15-.12.24-.24.37-.12.13-.25.29-.36.39-.12.12-.24.25-.11.49.13.24.58 1 1.24 1.62.85.79 1.56 1.03 1.8 1.15.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.53-.12.21.08 1.35.64 1.58.75.23.11.38.17.44.26.06.09.06.55-.18 1.23Z"/></svg><span class="wa-tx" data-en="Chat on WhatsApp">كلّمنا واتساب</span></a>
 
 <script src="https://huroofacademy.github.io/huroof-academy/i18n.js?v=1"></script>
 <script>
@@ -873,5 +999,23 @@ html[data-lang="en"] .wa-float{left:auto;right:18px}
 })();
 </script>
 <script src="https://huroofacademy.github.io/huroof-academy/assets/mujeeb.js?v=3"></script>
+
+<script>
+(function(){
+  var shown=false;
+  function els(){ return [].slice.call(document.querySelectorAll('.wa-float,.mj-launcher')); }
+  function apply(){ els().forEach(function(e){ e.classList.toggle('floats-off',!shown); }); }
+  var last=window.scrollY||0;
+  apply();
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY||0, d=y-last; last=y;
+    if(y<=6){ shown=false; }
+    else if(d<-6){ shown=true; }
+    else if(d>6){ shown=false; }
+    apply();
+  },{passive:true});
+  try{ new MutationObserver(apply).observe(document.body,{childList:true}); }catch(e){}
+})();
+</script>
 </body>
 </html>
