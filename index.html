@@ -15,6 +15,7 @@
 <link rel="icon" href="https://huroofacademy.github.io/huroof-academy/assets/logo-badge.png" type="image/png">
 <link rel="stylesheet" href="https://huroofacademy.github.io/huroof-academy/fonts.css?v=2">
 <link rel="stylesheet" href="https://huroofacademy.github.io/huroof-academy/assets/mujeeb.css?v=3">
+<link rel="stylesheet" href="https://huroofacademy.github.io/huroof-academy/assets/books.css?v=1">
 <style>
 :root{
   --navy:#0B4A55;--navy-2:#0F5B68;--navy-3:#17707E;--navy-deep:#062E36;
@@ -332,6 +333,7 @@ footer{padding-bottom:calc(26px + 46px)}
       <a class="nav-a" href="#program" data-en="Diploma content">محتوى الدبلومة</a>
       <a class="nav-a" href="#outcomes" data-en="What you gain">المميزات</a>
       <a class="nav-a" href="#start" data-en="How to start">كيف تبدأ</a>
+      <a class="nav-a" href="#books" data-en="E-books">الكتب الإلكترونية</a>
       <a class="nav-a" href="#faq" data-en="FAQ">الأسئلة</a>
       <a class="nav-a" href="#about" data-en="About us">من نحن</a>
     </nav>
@@ -352,6 +354,7 @@ footer{padding-bottom:calc(26px + 46px)}
       <a href="#outcomes"><span data-en="What you gain">المميزات</span><span class="ar">◆</span></a>
       <a href="#start"><span data-en="How to start">كيف تبدأ</span><span class="ar">◆</span></a>
       <a href="#certificate"><span data-en="Certificate">الشهادة</span><span class="ar">◆</span></a>
+      <a href="#books"><span data-en="E-books">الكتب الإلكترونية</span><span class="ar">◆</span></a>
       <a href="#faq"><span data-en="FAQ">الأسئلة الشائعة</span><span class="ar">◆</span></a>
       <a href="#about"><span data-en="About us">من نحن</span><span class="ar">◆</span></a>
       <a class="mob-wa" data-wa="السلام عليكم، عايز أعرف تفاصيل الدبلومة الشاملة لأكاديمية حروف الدولية" data-wa-en="Hello, I would like the details of the Comprehensive Diploma at Huroof International Academy." data-en="Chat on WhatsApp">كلّمنا واتساب</a>
@@ -765,6 +768,52 @@ footer{padding-bottom:calc(26px + 46px)}
     </div>
   </section>
 
+  <!-- ===== E-BOOKS ===== -->
+  <section class="sec" id="books">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow solid" data-en="E-books">الكتب الإلكترونية</span>
+        <h2 data-en="Free e-books from the academy">قسم الكتب الإلكترونية</h2>
+        <p data-en="Books we made at the academy. Read them right here on the page, or download the PDF.">كتب من إعداد الأكاديمية، تقدر تقراها هنا على الصفحة أو تنزّلها PDF.</p>
+      </div>
+      <div class="books">
+        <article class="book">
+          <a class="book-cover" href="assets/books/islamic-studies-interactive.pdf" target="_blank" rel="noopener" aria-label="اقرا كتاب الدراسات الإسلامية التفاعلي" data-en-aria="Read the Islamic Studies interactive book">
+            <img src="assets/books/islamic-studies-cover.jpg" alt="غلاف كتاب الدراسات الإسلامية التفاعلي: صلاتي الخمس وقصص الأنبياء" data-en-alt="Cover of the Islamic Studies interactive book">
+            <span class="book-tag" data-en="Interactive PDF">PDF تفاعلي</span>
+          </a>
+          <div class="book-body">
+            <h3 data-en="Islamic Studies interactive book">كتاب الدراسات الإسلامية التفاعلي</h3>
+            <p data-en="My Five Prayers &amp; Stories of the Prophets: 82 interactive pages in simple English on Salah and the stories of the prophets, with menus that jump straight to any lesson, plus games and quizzes.">«صلاتي الخمس وقصص الأنبياء»، ٨٢ صفحة تفاعلية بالإنجليزي المبسط عن الصلاة وقصص الأنبياء، فيها قوائم بتنقلك لأي درس أو قصة على الطول، وألعاب واختبارات.</p>
+            <ul class="book-meta">
+              <li data-en="82 pages">٨٢ صفحة</li>
+              <li data-en="English">إنجليزي</li>
+              <li data-en="Ages 7–12">٧–١٢ سنة</li>
+            </ul>
+            <div class="book-btns">
+              <a class="btn btn-gold btn-sm" href="assets/books/islamic-studies-interactive.pdf" target="_blank" rel="noopener" data-en="Read the book ←">اقرا الكتاب ←</a>
+              <a class="btn btn-glass btn-sm" href="assets/books/islamic-studies-interactive.pdf" download="Islamic Studies Interactive Book - Huroof Academy.pdf" data-en="Download PDF">نزّل PDF</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <details class="book-reader-wrap" id="bookReader">
+        <summary data-en="Or read it here on the page">أو اقرا الكتاب هنا على الصفحة</summary>
+        <iframe class="book-reader" title="كتاب الدراسات الإسلامية التفاعلي" data-src="assets/books/islamic-studies-interactive.pdf" loading="lazy"></iframe>
+      </details>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var d=document.getElementById("bookReader");
+    if(!d) return;
+    d.addEventListener("toggle", function(){
+      var f=d.querySelector("iframe");
+      if(d.open && f && !f.getAttribute("src")) f.setAttribute("src", f.getAttribute("data-src"));
+    });
+  })();
+  </script>
+
   <!-- ===== FAQ ===== -->
   <section class="sec" id="faq">
     <div class="wrap">
@@ -839,6 +888,7 @@ footer{padding-bottom:calc(26px + 46px)}
         <a href="#program" data-en="Diploma content">محتوى الدبلومة</a>
         <a href="#outcomes" data-en="What you gain">المميزات</a>
         <a href="#start" data-en="How to start">كيف تبدأ</a>
+      <a href="#books" data-en="E-books">الكتب الإلكترونية</a>
       <a href="#faq" data-en="FAQ">الأسئلة الشائعة</a>
       </div>
       <div>
