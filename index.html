@@ -15,7 +15,7 @@
 <link rel="icon" href="https://huroofacademy.github.io/huroof-academy/assets/logo-badge.png" type="image/png">
 <link rel="stylesheet" href="https://huroofacademy.github.io/huroof-academy/fonts.css?v=2">
 <link rel="stylesheet" href="https://huroofacademy.github.io/huroof-academy/assets/mujeeb.css?v=3">
-<link rel="stylesheet" href="https://huroofacademy.github.io/huroof-academy/assets/books.css?v=3">
+<link rel="stylesheet" href="https://huroofacademy.github.io/huroof-academy/assets/books.css?v=4">
 <style>
 :root{
   --navy:#0B4A55;--navy-2:#0F5B68;--navy-3:#17707E;--navy-deep:#062E36;
@@ -797,22 +797,8 @@ footer{padding-bottom:calc(26px + 46px)}
           </div>
         </article>
       </div>
-      <details class="book-reader-wrap" id="bookReader">
-        <summary data-en="Or read it here on the page">أو اقرا الكتاب هنا على الصفحة</summary>
-        <iframe class="book-reader" title="كتاب الدراسات الإسلامية التفاعلي" data-src="assets/books/islamic-studies-interactive.pdf" loading="lazy"></iframe>
-      </details>
     </div>
   </section>
-  <script>
-  (function(){
-    var d=document.getElementById("bookReader");
-    if(!d) return;
-    d.addEventListener("toggle", function(){
-      var f=d.querySelector("iframe");
-      if(d.open && f && !f.getAttribute("src")) f.setAttribute("src", f.getAttribute("data-src"));
-    });
-  })();
-  </script>
 
   <!-- ===== FAQ ===== -->
   <section class="sec" id="faq">
