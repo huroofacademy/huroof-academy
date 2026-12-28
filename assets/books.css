@@ -23,3 +23,5 @@
   .book-body{padding:18px 20px 20px}
   .book-reader{height:min(70vh,520px)}
 }
+.book-btns .btn-dl{background:var(--card);color:var(--ink);border-color:var(--gold)}
+.book-btns .btn-dl:hover{background:var(--soft)}
