@@ -1,0 +1,15 @@
+/* ===== قسم السبورة التفاعلية / Interactive whiteboard section ===== */
+.wb-card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.wb-card:hover{transform:translateY(-3px)}
+.wb-shot{position:relative;display:block;background:#062A31;overflow:hidden;border-bottom:1px solid var(--line)}
+.wb-shot img{display:block;width:100%;height:auto}
+.wb-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px}
+.wb-body h3{font-size:1.2rem;line-height:1.5}
+.wb-body p{color:var(--mut);font-size:.92rem}
+.wb-meta{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0;padding:0}
+.wb-meta li{background:var(--soft);border:1px solid var(--line);color:var(--ink);font-size:.76rem;font-weight:800;padding:3px 10px;border-radius:999px}
+.wb-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.wb-note{font-size:.8rem;color:var(--mut)}
+@media (max-width:640px){
+  .wb-body{padding:18px 20px 20px}
+}
