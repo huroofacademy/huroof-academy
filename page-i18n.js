@@ -108,6 +108,8 @@
     'اختبر مستواك أولاً': 'Test your level first',
     'اشترك في الكورس ←': 'Join the course →',
     'مستكشف الدبلومة التفاعلي · متابعة تقدمك': 'Interactive diploma explorer · track your progress',
+    'الدورات الثماني المتسلسلة في الدبلومة الشاملة (': 'The eight sequential courses of the Comprehensive Diploma (',
+    'الدورات التسع المتسلسلة في الدبلومة الشاملة (': 'The eight sequential courses of the Comprehensive Diploma (',
     'عرض كل الدورات دفعة واحدة': 'Show all courses at once',
     'العودة للفتح التدريجي': 'Back to step-by-step unlock',
     '✓ أتممت القراءة — افتح التالية': '✓ Finished — open the next',
