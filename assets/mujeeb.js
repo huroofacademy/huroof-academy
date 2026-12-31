@@ -21,16 +21,16 @@
       id: "diploma",
       k: ["الدبلومة", "دبلومة", "الدبلومه", "البرنامج", "diploma", "program", "programme", "what is"],
       a: {
-        ar: "الدبلومة الشاملة هي البرنامج الأساسي لأكاديمية حروف الدولية: بتأهّل معلمي ومعلمات القرآن الكريم من البداية لحد ما يكونوا قادرين يشتغلوا أونلاين مع طلاب من كل العالم.\n\nبتشمل 9 دورات + ورشتين + تدريب عملي مكثف + متابعة فردية، ومدتها من 2.5 لـ 3 شهور.",
-        en: "The Comprehensive Diploma is the core programme of Huroof International Academy: it takes Quran teachers from the very beginning to the point where they can teach online with students anywhere in the world.\n\nIt includes 9 courses + 2 workshops + intensive hands-on training + one-to-one follow-up, and runs 2.5 to 3 months."
+        ar: "الدبلومة الشاملة هي البرنامج الأساسي لأكاديمية حروف الدولية: بتأهّل معلمي ومعلمات القرآن الكريم من البداية لحد ما يكونوا قادرين يشتغلوا أونلاين مع طلاب من كل العالم.\n\nبتشمل 8 دورات + ورشتين + تدريب عملي مكثف + متابعة فردية، ومدتها من 2.5 لـ 3 شهور.",
+        en: "The Comprehensive Diploma is the core programme of Huroof International Academy: it takes Quran teachers from the very beginning to the point where they can teach online with students anywhere in the world.\n\nIt includes 8 courses + 2 workshops + intensive hands-on training + one-to-one follow-up, and runs 2.5 to 3 months."
       }
     },
     {
       id: "courses",
       k: ["الدورات", "دورات", "المحتوى", "محتوى", "المنهج", "مواد", "الكورسات", "ورش", "ورشتين", "ورشة", "ورشه", "courses", "course", "content", "curriculum", "syllabus", "modules", "workshop", "workshops"],
       a: {
-        ar: "محتوى الدبلومة 9 دورات متدرجة + ورشتين:\n1) القرآن الكريم\n2) نور البيان كاملة\n3) الفواصل بالإنجليزي\n4) التجويد بالإنجليزي كاملة\n5) تصميم الألعاب التعليمية التفاعلية\n6) اللغة العربية للناطقين بغيرها\n7) إدارة الحصة بالإنجليزي\n8) الدراسات الإسلامية بالإنجليزية\n9) ورشة تصميم احترافي (Canva)\n+ ورشة Preply وورشة الإنفوجرافيك والبروفايل.\n\nتقدر تقرأ تفاصيل كل دورة بالترتيب في قسم «محتوى الدبلومة» في الصفحة.",
-        en: "The diploma has 9 courses in sequence + 2 workshops:\n1) The Holy Quran\n2) Complete Noor al-Bayan\n3) Fawasil in English\n4) Complete Tajweed in English\n5) Designing interactive educational games\n6) Arabic for non-native speakers\n7) Class management in English\n8) Islamic Studies in English\n9) Professional design workshop (Canva)\n+ the Preply workshop and the infographic and profile workshop.\n\nYou can read each course in order in the «Diploma content» section of the page."
+        ar: "محتوى الدبلومة 8 دورات متدرجة + ورشتين:\n1) القرآن الكريم\n2) نور البيان كاملة\n3) التجويد بالإنجليزي كاملة\n4) تصميم الألعاب التعليمية التفاعلية\n5) اللغة العربية للناطقين بغيرها\n6) إدارة الحصة بالإنجليزي\n7) الدراسات الإسلامية بالإنجليزية\n8) ورشة تصميم احترافي (Canva)\n+ ورشة Preply وورشة الإنفوجرافيك والبروفايل.\n\nتقدر تقرأ تفاصيل كل دورة بالترتيب في قسم «محتوى الدبلومة» في الصفحة.",
+        en: "The diploma has 8 courses in sequence + 2 workshops:\n1) The Holy Quran\n2) Complete Noor al-Bayan\n3) Complete Tajweed in English\n4) Designing interactive educational games\n5) Arabic for non-native speakers\n6) Class management in English\n7) Islamic Studies in English\n8) Professional design workshop (Canva)\n+ the Preply workshop and the infographic and profile workshop.\n\nYou can read each course in order in the «Diploma content» section of the page."
       }
     },
     {

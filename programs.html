@@ -7,6 +7,7 @@
   <link rel="icon" type="image/png" href="assets/logo-badge.png">
   <!-- خطوط الموقع الحالي مستضافة محليًا (Cairo / El Messiri / Amiri / Plus Jakarta Sans) -->
   <link rel="stylesheet" href="fonts.css?v=1">
+  <link rel="stylesheet" href="assets/mujeeb.css?v=3">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -129,12 +130,12 @@
         </div>
       </div>
 
-      <!-- Interactive 9-Course Sequential Unlocker (0 / 9) from Huroof Diploma -->
+      <!-- Interactive 8-Course Sequential Unlocker (0 / 8) from Huroof Diploma -->
       <div class="portal-card" id="diploma9" style="margin-top:26px;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
           <div>
             <span class="stage-badge">مستكشف الدبلومة التفاعلي · متابعة تقدمك</span>
-            <h3 style="margin-top:8px; color:var(--primary);">الدورات التسع المتسلسلة في الدبلومة الشاملة (<span id="unlockCount">0</span> / 9)</h3>
+            <h3 style="margin-top:8px; color:var(--primary);">الدورات الثماني المتسلسلة في الدبلومة الشاملة (<span id="unlockCount">0</span> / 8)</h3>
           </div>
           <button type="button" class="btn btn-outline-light" id="showAllCoursesBtn">عرض كل الدورات دفعة واحدة</button>
         </div>
@@ -162,6 +163,8 @@
       <a href="index.html">← العودة للرئيسية</a>
     </div>
   </footer>
+  <script src="mujeeb-bridge.js"></script>
+  <script src="assets/mujeeb.js?v=3"></script>
   <script src="site-config.js"></script>
   <script src="app.js"></script>
   <script src="page-i18n.js"></script>
@@ -169,7 +172,6 @@
     const DIPLOMA_9 = [
       ['دورة القرآن الكريم', 'إتقان التلاوة، وضبط المخارج والصفات، وخطط الحفظ والمراجعة.'],
       ['دورة نور البيان كاملة', 'منهج نور البيان مرتبًا من الحرف الأول حتى التمكين في القراءة.'],
-      ['دورة الفواصل بالإنجليزي', 'علامات الوقف والابتداء ورؤوس الآيات وشرحها بالإنجليزية.'],
       ['دورة التجويد بالإنجليزي كاملة', 'أحكام النون والميم والمدود والمخارج والصفات وتصحيح التلاوة.'],
       ['تصميم الألعاب التعليمية التفاعلية', 'ربط المفردات القرآنية والعربية بألعاب ممتعة للأطفال.'],
       ['اللغة العربية للناطقين بغيرها', 'تدريس المهارات الأربع وبناء خطط الدروس للمستويات المختلفة.'],
@@ -194,14 +196,14 @@
           <span class="diploma-num">الدورة 0${i + 1} ${isOpen ? '🔓' : '🔒'}</span>
           <h4>${title}</h4>
           <p>${isOpen ? desc : 'تُفتح بعد إتمام قراءة الدورة السابقة'}</p>
-          ${isOpen && i === unlocked - 1 && unlocked <= 9 ? `<button type="button" class="btn btn-gold" style="padding:6px 12px; font-size:0.78rem; margin-top:6px;" onclick="unlockNext(${i})">✓ أتممت القراءة — افتح التالية</button>` : ''}
+          ${isOpen && i === unlocked - 1 && unlocked <= 8 ? `<button type="button" class="btn btn-gold" style="padding:6px 12px; font-size:0.78rem; margin-top:6px;" onclick="unlockNext(${i})">✓ أتممت القراءة — افتح التالية</button>` : ''}
         `;
         grid.appendChild(card);
       });
     }
 
     window.unlockNext = function (i) {
-      if (unlocked <= 9 && i === unlocked - 1) unlocked++;
+      if (unlocked <= 8 && i === unlocked - 1) unlocked++;
       renderSeqCourses();
     };
 
