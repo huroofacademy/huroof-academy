@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المكتبة العلمية والسبورة الذكية والمدونة | أكاديمية حروف الدولية</title>
+  <link rel="icon" type="image/png" href="assets/logo-badge.png">
+  <!-- خطوط الموقع الحالي مستضافة محليًا (Cairo / El Messiri / Amiri / Plus Jakarta Sans) -->
+  <link rel="stylesheet" href="fonts.css?v=1">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .board-wrap { background: var(--card); border: 2px solid var(--gold); border-radius: 22px; padding: 22px; box-shadow: var(--shadow-lg); }
+    .board-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    #whiteboard { width: 100%; height: 300px; background: #FFFDF7; border: 1.5px dashed var(--gold); border-radius: 14px; cursor: crosshair; touch-action: none; }
+    .letters-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 10px; margin-top: 16px; }
+    .letter-tile { background: var(--bg); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 6px; text-align: center; font-size: 1.5rem; font-weight: 900; color: var(--primary); transition: all 0.2s; }
+    .letter-tile:hover { border-color: var(--gold); background: var(--highlight); transform: translateY(-2px); }
+    .lex-result { margin-top: 14px; padding: 16px; border-radius: 14px; background: var(--bg-alt); border: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo-badge.png" alt="أكاديمية حروف الدولية" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-ar" data-i18n="brand_ar">أكاديمية حروف الدولية</span>
+          <span class="brand-en en" data-i18n="brand_en">HUROOF INTERNATIONAL ACADEMY</span>
+        </div>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <div class="nav-item"><a href="index.html" class="nav-link">الرئيسية</a></div>
+        <div class="nav-item"><a href="https://muse.ai/s/sbwr-kdymy-hrwf-ltf-ly-gn7j44xoxrqxf0/GR7zAhYhGmV4AKmSG8qNDPeWywBQ_xKwsfiLy8H6XQs" target="_blank" rel="noopener" class="nav-link">السبورة التفاعلية ↗</a></div>
+        <div class="nav-item"><a href="#ebook" class="nav-link">الكتاب التفاعلي PDF</a></div>
+        <div class="nav-item"><a href="#events" class="nav-link">اللقاءات المجانية</a></div>
+      </nav>
+      <div class="header-actions">
+        <a href="https://wa.me/201004566441" target="_blank" rel="noopener" class="wa-pill" data-i18n="hdr_wa">💬 واتساب</a>
+        <button type="button" class="lang-pill" data-lang-toggle><span>🌐</span><span data-i18n="lang_btn">EN</span></button>
+        <button type="button" class="icon-btn" data-theme-toggle>🌙</button>
+        <button type="button" class="menu-toggle" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="hero-badge">📖 بوابات المعرفة والأدوات التفاعلية المجانية</span>
+      <h1>المكتبة العلمية والسبورة الذكية واللقاءات</h1>
+      <p>أدوات تدريس فورية صممتها أكاديمية حروف الدولية بإشراف د. بهاء الدين المتولي لخدمة معلمي القرآن والعربية.</p>
+    </div>
+  </section>
+
+  <!-- Official Huroof Interactive Board + Letter Cards -->
+  <section class="section" id="board">
+    <div class="wrap">
+      <div class="board-wrap">
+        <div class="comp-hero-card" style="margin-bottom:22px;">
+          <div class="comp-hero-info">
+            <span class="comp-badge">✏️ سبورة أكاديمية حروف التفاعلية الرسمية</span>
+            <h3>السبورة الذكية لحصص القرآن الكريم والقاعدة التأسيسية</h3>
+            <p>افتح سبورة أكاديمية حروف التفاعلية مباشرة على منصة Muse AI للكتابة الحية، وشرح الحروف والمخارج، ومشاركة الشاشة مع طلابك.</p>
+          </div>
+          <div class="comp-actions">
+            <a href="https://muse.ai/s/sbwr-kdymy-hrwf-ltf-ly-gn7j44xoxrqxf0/GR7zAhYhGmV4AKmSG8qNDPeWywBQ_xKwsfiLy8H6XQs" target="_blank" rel="noopener" class="btn btn-gold">
+              ✏️ فتح السبورة التفاعلية الآن ↗
+            </a>
+          </div>
+        </div>
+
+        <h4 style="margin-top:22px; color:var(--primary);">🔤 بطاقات المخارج التفاعلية (اضغط على الحرف لعرض مخرجه)</h4>
+        <div id="letterTip" style="margin-top:8px; font-weight:700; color:var(--gold-dark);">اختر حرفًا لعرض التوجيه الصوتي للطالب الأجنبي...</div>
+        <div class="letters-grid" id="lettersGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive E-Book Section -->
+  <section class="section" id="ebook" style="padding-top:0;">
+    <div class="wrap">
+      <div class="board-wrap">
+        <div class="comp-hero-card" style="margin-bottom:18px;">
+          <div class="comp-hero-info">
+            <span class="comp-badge">📚 الكتاب الإلكتروني التفاعلي · PDF</span>
+            <h3>كتاب الدراسات الإسلامية التفاعلي (Islamic Studies Interactive Book)</h3>
+            <p>مقرر أكاديمية حروف الدولية التفاعلي لتدريس العقيدة والفقه والسيرة والأخلاق باللغة الإنجليزية للناشئة وغير الناطقين بالعربية.</p>
+          </div>
+          <div class="comp-actions">
+            <button type="button" class="btn btn-gold" id="togglePdfBtn" onclick="togglePdfViewer()">📖 تصفّح الكتاب هنا</button>
+            <a href="assets/books/islamic-studies-interactive.pdf" target="_blank" rel="noopener" class="btn btn-outline-gold">↗ فتح في نافذة جديدة</a>
+            <a href="assets/books/islamic-studies-interactive.pdf" download="islamic-studies-interactive.pdf" class="btn btn-wa">⬇️ تحميل PDF</a>
+          </div>
+        </div>
+        <div id="pdfViewerBox" style="display:none; margin-top:14px;">
+          <iframe src="assets/books/islamic-studies-interactive.pdf" title="كتاب الدراسات الإسلامية التفاعلي" style="width:100%; height:620px; border:1.5px solid var(--gold); border-radius:16px; background:#fff;"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events + Blog -->
+  <section class="section section-alt" id="events">
+    <div class="wrap">
+      <div class="portal-feature-card" style="margin-bottom:28px;">
+        <div>
+          <span class="comp-badge">🎙️ اللقاءات المجانية المباشرة</span>
+          <h3>لقاءات مجانية مباشرة تُعلن مواعيدها أولًا بأول</h3>
+          <p>جلسات مفتوحة على Zoom لمناقشة مهارات الديمو سيشن، وإدارة الطالب المشاغب، وتصحيح التلاوة دون إحباط.</p>
+        </div>
+        <a href="https://wa.me/201004566441" target="_blank" rel="noopener" class="btn btn-gold" style="align-self:flex-start;">اسأل عن أقرب لقاء ←</a>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="site-config.js"></script>
+  <script src="app.js"></script>
+  <script src="page-i18n.js"></script>
+  <script>
+    // Arabic Letter Articulation Tips
+    const LETTERS = [
+      ['أ', 'الجوف / أقصى الحلق للهمزة', 'Alif (hamza) — from the deepest part of the throat'],
+      ['ب', 'من الشفتين بانطباق لطيف', 'Baa — both lips gently closed'],
+      ['ت', 'طرف اللسان مع أصول الثنايا العليا', 'Taa — tip of the tongue at the roots of the upper front teeth'],
+      ['ث', 'حرف لثوي: طرف اللسان مع أطراف الثنايا العليا', 'Thaa — tongue tip against the tips of the upper front teeth'],
+      ['ج', 'وسط اللسان مع ما يحاذيه من الحنك الأعلى', 'Jeem — middle of the tongue against the hard palate'],
+      ['ح', 'وسط الحلق بصوت مهموس صافٍ', 'Haa — middle of the throat, a clear whispered sound'],
+      ['خ', 'أدنى الحلق مع تفخيم لطيف', 'Khaa — nearest part of the throat, with light heaviness'],
+      ['ع', 'وسط الحلق بصوت بيني عميق', 'Ayn — middle of the throat, a deep open sound'],
+      ['ق', 'أقصى اللسان مع الحنك اللحمي وتفخيم مستعلٍ', 'Qaaf — back of the tongue at the soft palate, with heaviness'],
+      ['ض', 'حافة اللسان مع الأضراس العليا باستطالة', 'Daad — edge of the tongue against the upper molars, with extension']
+    ];
+    const lGrid = document.getElementById('lettersGrid');
+    LETTERS.forEach(([ch, tipAr, tipEn]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'letter-tile';
+      b.textContent = ch;
+      b.onclick = () => {
+        const en = (localStorage.getItem('huroof_lang') === 'en');
+        document.getElementById('letterTip').textContent = `${ch} : ${en ? tipEn : tipAr}`;
+      };
+      lGrid.appendChild(b);
+    });
+
+    window.togglePdfViewer = function () {
+      const box = document.getElementById('pdfViewerBox');
+      const btn = document.getElementById('togglePdfBtn');
+      const open = box.style.display === 'none';
+      box.style.display = open ? 'block' : 'none';
+      btn.textContent = open ? '🔼 إخفاء العارض المدمج' : '📖 تصفّح الكتاب هنا';
+    };
+  </script>
+</body>
+</html>
+
+

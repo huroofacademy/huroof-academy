@@ -1,0 +1,16 @@
+{
+  "name": "أكاديمية حروف الدولية | Huroof International Academy",
+  "short_name": "أكاديمية حروف",
+  "description": "تأهيل وإعداد معلمي القرآن الكريم واللغة العربية للناطقين بغيرها — د. بهاء الدين محمد المتولي",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#062829",
+  "theme_color": "#0B3D3E",
+  "icons": [
+    {
+      "src": "assets/logo-badge.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
