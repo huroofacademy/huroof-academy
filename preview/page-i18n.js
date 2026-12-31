@@ -170,7 +170,7 @@
     'لا تقلق أبدًا! هذا هو التوقيت المثالي للبدء بكورس «500 جملة إنجليزية داخل الفصل» إلى جانب دورة «المعلم الرقمي المحترف» لبناء ثقتك خطوة بخطوة.': 'No worries at all! This is the perfect time to start the 500 classroom English sentences course alongside the Professional Digital Teacher course and build your confidence step by step.',
 
     /* ===== library.html ===== */
-    'المكتبة العلمية والسبورة الذكية والمدونة | أكاديمية حروف الدولية': 'Library, Smart Whiteboard & Live Sessions | Huroof International Academy',
+    'المكتبة العلمية والسبورة الذكية واللقاءات | أكاديمية حروف الدولية': 'Library, Smart Whiteboard & Live Sessions | Huroof International Academy',
     '📖 بوابات المعرفة والأدوات التفاعلية المجانية': '📖 Free knowledge portals and interactive tools',
     'المكتبة العلمية والسبورة الذكية واللقاءات': 'The library, the smart whiteboard and the live sessions',
     'أدوات تدريس فورية صممتها أكاديمية حروف الدولية بإشراف د. بهاء الدين المتولي لخدمة معلمي القرآن والعربية.': "Instant teaching tools built by Huroof International Academy under Dr. Bahaa El-Metwally's supervision for Quran and Arabic teachers.",
