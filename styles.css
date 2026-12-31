@@ -1865,18 +1865,23 @@ img {
 }
 
 .intro-video-player {
+  /* الإطار بياخد نسبته من الفيديو نفسه (1920×1080 = 16:9) — مفيش حواف سودة ولا قص */
   border-radius: 18px;
   overflow: hidden;
   border: 2px solid rgba(240, 212, 146, 0.65);
-  background: #04191E;
+  /* غلاف الفيديو نفسه كخلفية: لو المتصفح لسه ما رسمش الإطار مفيش سواد */
+  background: #04191E url("assets/huroof-intro-poster.jpg") center/cover no-repeat;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
 }
 
 .intro-video-player video {
   width: 100%;
+  height: auto;
+  aspect-ratio: 1920 / 1080;
   display: block;
-  max-height: 360px;
   object-fit: cover;
+  object-position: center;
+  background: #04191E;
 }
 
 .diploma-9-grid {
